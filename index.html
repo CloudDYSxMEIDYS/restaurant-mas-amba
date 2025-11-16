@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mas Amba - Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Mas Amba</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="menu.html" class="nav-link">Menu</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="reservations.html" class="nav-link">Reservations</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="cart-icon">
+                <span>🛒</span>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Mas Amba</h1>
+            <p>Experience authentic culinary excellence</p>
+            <button class="cta-button" onclick="window.location.href='menu.html'">Explore Menu</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="about-content">
+                <h2>About Us</h2>
+                <p>At Mas Amba, we pride ourselves on serving the finest cuisine crafted with fresh, locally-sourced ingredients. Our experienced chefs combine traditional recipes with modern culinary techniques to create unforgettable dining experiences.</p>
+                <div class="features">
+                    <div class="feature-card">
+                        <span class="icon">👨‍🍳</span>
+                        <h3>Expert Chefs</h3>
+                        <p>Decades of culinary expertise</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">🥘</span>
+                        <h3>Fresh Ingredients</h3>
+                        <p>Locally sourced daily</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">⭐</span>
+                        <h3>Quality Service</h3>
+                        <p>Excellence in every detail</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu quick-links">
+            <h2>Browse Our Offerings</h2>
+            <div class="quick-link-card">
+                <h3>🍽️ Browse Menu</h3>
+                <p>Explore our delicious menu items and special dishes</p>
+                <a href="menu.html" class="link-btn">View Full Menu</a>
+            </div>
+            <div class="quick-link-card">
+                <h3>📅 Book a Table</h3>
+                <p>Reserve your dining experience with us</p>
+                <a href="reservations.html" class="link-btn">Make Reservation</a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3>📍 Address</h3>
+                        <p>123 Culinary Street<br>Gourmet City, GC 12345</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>📞 Phone</h3>
+                        <p>(555) 123-4567</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>⏰ Hours</h3>
+                        <p>Mon-Thu: 11am - 10pm<br>Fri-Sat: 11am - 11pm<br>Sun: 12pm - 9pm</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section class="admin-section">
+            <h2>Admin Panel</h2>
+            <button id="toggle-admin" class="admin-btn">Show Admin Tools</button>
+            
+            <!-- Login Form -->
+            <div id="admin-login" class="admin-login">
+                <div class="login-container">
+                    <h3>Admin Authentication</h3>
+                    <form id="admin-login-form" onsubmit="authenticateAdmin(event)">
+                        <div class="form-group">
+                            <label for="admin-password">Enter Admin Password:</label>
+                            <input type="password" id="admin-password" name="admin-password" required placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="submit-btn">Login</button>
+                    </form>
+                    <div id="login-error" class="login-error"></div>
+                </div>
+            </div>
+            
+            <!-- Admin Panel Content -->
+            <div id="admin-panel" class="admin-panel">
+                <div class="admin-header">
+                    <h3>Admin Dashboard</h3>
+                    <button id="logout-btn" class="logout-btn" onclick="logoutAdmin()">Logout</button>
+                </div>
+                
+                <h3>Upload Restaurant Logo</h3>
+                <div class="logo-uploader">
+                    <input type="file" id="logo-upload" accept="image/*">
+                    <button id="save-logo">Save Logo</button>
+                    <img id="restaurant-logo" src="" alt="Restaurant Logo" class="logo-preview">
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid #ddd;">
+
+                <h3>Upload Menu Item Images</h3>
+                <div class="menu-image-uploader">
+                    <div class="upload-instruction">
+                        <p>Click on any menu item emoji to upload a custom image for that dish</p>
+                    </div>
+                    <div id="item-image-uploads" class="item-image-uploads">
+                        <!-- Item image upload controls will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid #ddd;">
+
+                <h3>View Reservations</h3>
+                <div class="reservations-viewer">
+                    <div class="reservations-controls">
+                        <button class="clear-reservations-btn" onclick="clearAllReservations()">Clear All Reservations</button>
+                    </div>
+                    <div id="reservations-list" class="reservations-list">
+                        <!-- Reservations will be displayed here -->
+                    </div>
+                </div>
+                
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid #ddd;">
+                
+                <h3>Admin Settings</h3>
+                <div class="admin-settings">
+                    <div class="settings-group">
+                        <label for="change-password">Change Admin Password:</label>
+                        <input type="password" id="change-password" placeholder="Enter new password" minlength="4">
+                        <button onclick="changeAdminPassword()" class="settings-btn">Update Password</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Mas Amba Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
